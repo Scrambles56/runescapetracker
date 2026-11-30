@@ -40,17 +40,40 @@ series — is authored by hand and safe to edit.
 ## The usual job: record a reading
 
 ```
-python pull.py --dry-run              # look first
-python pull.py --pouch 396.9m         # write
-python pull.py --pouch 396.9m --push  # write, verify, commit, push
+python pull.py --dry-run         # look first, write nothing
+python pull.py --pouch 396.9m    # write, verify, commit, push
 ```
 
-`--push` commits `pulls.jsonl`, `money.jsonl` and `index.html` **by name**, never
-`git add -A`. It refuses unless the data files are append-only against HEAD and
-`index.html` differs from the committed page by nothing but its generated blocks —
-checked by regenerating over the committed version and requiring an exact match, not
-by reading the diff. Do not weaken those checks to get a push through; they exist
-because a generator here has already silently dropped hand-written content once.
+**Push by default. Do not stop to ask.** This is Matt's standing instruction for this
+repo, and it is the whole point of the scripts: a pull should be one command that ends
+with the site updated. `AUTO_PUSH = True` in both `pull.py` and `money.py`, so the
+default path already does it. Use `--no-push` only when he asks you to hold.
+
+Running the scripts is how you record a reading. Do not hand-edit `pulls.jsonl`,
+`money.jsonl` or the generated blocks in `index.html` — the scripts keep them
+consistent with each other and a manual edit will fail the checks below, correctly.
+
+### What the push is allowed to be
+
+`publish.py` commits `pulls.jsonl`, `money.jsonl` and `index.html` **by name**, never
+`git add -A`, and refuses unless:
+
+- both data files are **append-only** against HEAD — every committed row still present
+  and byte-identical, so history cannot be rewritten;
+- `index.html` differs from the committed page by **nothing but its generated blocks**,
+  proved by regenerating over the committed version and requiring an exact match rather
+  than by reading the diff.
+
+Anything else dirty in the tree is reported and left alone.
+
+**Do not weaken these checks to get a push through, and do not work around a refusal by
+committing by hand.** A refusal means the page or the data holds something the scripts
+did not put there — read it before you publish it. This is not hypothetical: a
+generator here has already silently deleted hand-written provenance comments once, and
+this check is what would have caught it.
+
+Anything beyond a reading — editing the page, the achievement board, the copy — is a
+normal change: show Matt the diff and let him decide, as with any repo.
 
 The hiscores **only refresh when the account logs out**. `pull.py` refuses to write a
 reading that shows no XP gain and tells you which case it is. Do not reach for

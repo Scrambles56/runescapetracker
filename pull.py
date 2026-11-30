@@ -21,9 +21,9 @@ from datetime import datetime
 import money     # same folder; owns money.jsonl and the CASH/WEALTH arrays
 import publish   # verifies the working tree, then commits and pushes
 
-# Flip this to push without being asked each time. The check in publish.py runs either
-# way; this only decides whether --push has to be typed.
-AUTO_PUSH = False
+# Push without being asked. publish.py still has to pass its checks first — this only
+# decides whether --push has to be typed. Set False to go back to opt-in.
+AUTO_PUSH = True
 
 # Windows consoles default to cp1252 and mangle the em dash in titles.
 for _s in (sys.stdout, sys.stderr):

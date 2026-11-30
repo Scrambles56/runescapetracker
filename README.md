@@ -65,13 +65,14 @@ point gets the same treatment or it does not go in.
 
 ### Committing
 
-`--push` verifies the working tree before it commits, and commits only
-`pulls.jsonl`, `money.jsonl` and `index.html` by name — never `git add -A`, so nothing
-else can ride along.
+Both scripts push by default (`AUTO_PUSH = True`), after verifying the working tree.
+They commit only `pulls.jsonl`, `money.jsonl` and `index.html` by name — never
+`git add -A`, so nothing else can ride along.
 
 ```
-python pull.py --pouch 396.9m --push
-python money.py --wealth 3.5808b --push
+python pull.py --pouch 396.9m
+python money.py --wealth 3.5808b
+python pull.py --pouch 396.9m --no-push     # write, hold the push
 ```
 
 Three checks have to pass:
@@ -87,7 +88,7 @@ Anything else in the tree is reported as "left alone" and ignored. If a check fa
 nothing is committed and the files stay on disk to look at. If the commit succeeds but
 the push fails, it says so — the commit is safe locally.
 
-Set `AUTO_PUSH = True` at the top of `pull.py` to push without typing `--push`; the
+Set `AUTO_PUSH = False` at the top of either script to make pushing opt-in again; the
 checks run either way.
 
 ### When a new skill is released

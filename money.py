@@ -16,6 +16,9 @@ Writes money.jsonl (append-only) and rewrites the CASH and WEALTH arrays in inde
 import argparse, json, pathlib, re, sys
 from datetime import datetime
 
+# Push without being asked. publish.py still has to pass its checks first.
+AUTO_PUSH = True
+
 HERE  = pathlib.Path(__file__).resolve().parent
 MONEY = HERE / "money.jsonl"
 PAGE  = HERE / "index.html"
@@ -135,13 +138,15 @@ def main():
     ap.add_argument("--at", help="timestamp YYYY-MM-DDTHH:MM (default: now)")
     ap.add_argument("--push", action="store_true",
                     help="verify the working tree, then commit and push")
+    ap.add_argument("--no-push", action="store_true",
+                    help="write the files but do not push")
     a = ap.parse_args()
     if a.pouch is None and a.wealth is None:
         stop("nothing to record — pass --pouch and/or --wealth")
     if record(a.pouch, a.wealth, a.at):
         rows = load()
         print(f"\nwrote money.jsonl ({len(rows)} readings) and index.html")
-        if a.push:
+        if (a.push or AUTO_PUSH) and not a.no_push:
             import publish
             bits = [b for b in (("pouch" if a.pouch else None),
                                 ("wealth" if a.wealth else None)) if b]
