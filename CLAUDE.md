@@ -53,6 +53,18 @@ Running the scripts is how you record a reading. Do not hand-edit `pulls.jsonl`,
 `money.jsonl` or the generated blocks in `index.html` — the scripts keep them
 consistent with each other and a manual edit will fail the checks below, correctly.
 
+**Pass the money figures as arguments, or pass `--no-money`.** The script only prompts
+when stdin looks interactive, and that test is unreliable under an agent harness. It
+will not hang or crash either way, but a prompt no one answers means the figures go
+unrecorded. If you do not have them, ask Matt and record them afterwards with
+`python money.py --pouch <gp> --at <the pull's ts>`.
+
+**If you think a script is wrong, say so — do not quietly fix it and carry on.** A
+change to `pull.py`, `money.py` or `publish.py` is its own decision with its own commit,
+not part of doing a pull. Show Matt the diff and the reasoning. This has already earned
+its place: the first agent to use this repo found a real crash in `ask_gp`, which was
+worth having, but left the change sitting uncommitted and unmentioned.
+
 ### What the push is allowed to be
 
 `publish.py` commits `pulls.jsonl`, `money.jsonl` and `index.html` **by name**, never

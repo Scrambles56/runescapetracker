@@ -175,8 +175,15 @@ def rebase():
     print(f"rebased {len(rows)} rows against a total of {TOTAL:,}")
 
 def ask_gp(prompt):
+    """Never raises. isatty() is a weak signal — an agent harness can hand us a pty
+    with nothing behind it — and this is called after the row is already on disk, so
+    an exception here would strand the write without a push."""
     while True:
-        s = input(prompt).strip()
+        try:
+            s = input(prompt).strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return None
         if not s:
             return None
         try:
@@ -279,14 +286,21 @@ def main():
     # Money is read off the in-game evaluator by hand — the hiscores carry no gp — so
     # it is asked for rather than fetched. Readings taken with a pull share its
     # timestamp, which is what keeps the two series lined up.
+    # The pull row is already on disk at this point, so everything below has to be
+    # survivable: a failure here must not leave the data written and unpushed.
     pouch, wealth = a.pouch, a.wealth
-    if not a.no_money and pouch is None and wealth is None and sys.stdin.isatty():
-        print("\nWealth evaluator — Enter to skip either.")
-        pouch  = ask_gp("  coin pouch  : ")
-        wealth = ask_gp("  total wealth: ")
-    if pouch is not None or wealth is not None:
-        money.record(pouch, wealth, ts=row["ts"])
-        print(f"  wrote money.jsonl ({len(money.load())} readings)")
+    try:
+        if not a.no_money and pouch is None and wealth is None and sys.stdin.isatty():
+            print("\nWealth evaluator — Enter to skip either.")
+            pouch  = ask_gp("  coin pouch  : ")
+            wealth = ask_gp("  total wealth: ")
+        if pouch is not None or wealth is not None:
+            money.record(pouch, wealth, ts=row["ts"])
+            print(f"  wrote money.jsonl ({len(money.load())} readings)")
+    except Exception as e:
+        print(f"\n  money step failed ({e.__class__.__name__}: {e})."
+              f"\n  The pull itself is written. Record the figures with:"
+              f"\n    python money.py --pouch <gp> --at {row['ts']}")
 
     if (a.push or AUTO_PUSH) and not a.no_push:
         publish.push("Pull: " + title)
