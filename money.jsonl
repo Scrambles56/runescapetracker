@@ -1,5 +1,5 @@
-{"ts":"2026-06-30","kind":"pouch","gp":2000000,"note":["stated in chat on 30 June, \"currently down to 2m GP\" — then a 3.5-month gap","before the series proper starts, so that first segment is interpolation over","the whole Thieving campaign rather than anything measured along the way"]}
-{"ts":"2026-10-16T21:00","kind":"pouch","gp":80000000,"note":["551m minus the 471m the harness sold for. Arithmetic on two stated figures, not a","reading — drawn hollow, and it assumes nothing else moved in the half hour."],"derived":1}
+{"ts":"2026-06-30","kind":"pouch","gp":2000000,"note":["stated in chat on 30 June, \"currently down to 2m GP\" \u2014 then a 3.5-month gap","before the series proper starts, so that first segment is interpolation over","the whole Thieving campaign rather than anything measured along the way"]}
+{"ts":"2026-10-16T21:00","kind":"pouch","gp":80000000,"note":["551m minus the 471m the harness sold for. Arithmetic on two stated figures, not a","reading \u2014 drawn hollow, and it assumes nothing else moved in the half hour."],"derived":1}
 {"ts":"2026-10-16T21:32","kind":"pouch","gp":551000000}
 {"ts":"2026-10-27","kind":"pouch","gp":517000000}
 {"ts":"2026-10-29","kind":"pouch","gp":487000000}
@@ -48,3 +48,5 @@
 {"ts":"2026-11-29T23:41","kind":"wealth","gp":3580529139}
 {"ts":"2026-11-29T23:58","kind":"pouch","gp":396904954}
 {"ts":"2026-11-29T23:58","kind":"wealth","gp":3580896815}
+{"ts":"2026-11-30T23:26","kind":"pouch","gp":397525914}
+{"ts":"2026-11-30T23:26","kind":"wealth","gp":3587978165}
