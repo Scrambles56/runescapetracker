@@ -1,0 +1,7 @@
+# nothing to build, nothing to install — keep it that way
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+__pycache__/
